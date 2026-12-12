@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MACF Maroc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work : ressource experte et neutre, sobriété d'un cabinet de conseil
+   IDEA un dossier spécial du supplément économique : simulateur en une, puis guide, secteurs, calendrier
+   PICTURE le simulateur vivant (montant dû en grand + trajectoire 2026-2034), puis la frise des quotas gratuits
+   COLOUR fond blanc, encre noire #0f1720, bleu #1d5fbf, bleu nuit #0a2a5e, vert #13865b ; nuit #0e1621
+   TYPE Libre Franklin 800 + Libre Franklin
+   LAYOUT laptop : nav, titre, saisie | résultat ; sections en bandes pleine largeur ; téléphone : tout empilé */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1621);--ink:light-dark(#0f1720,#e8eef5);--mut:light-dark(#56616d,#9fb0c2);--rule:light-dark(#dde3ea,#253244);--panel:light-dark(#f3f6f9,#152131);--blue:light-dark(#1d5fbf,#5b9cf0);--navy:light-dark(#0a2a5e,#9fc2ff);--green:light-dark(#13865b,#3fc495)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.2vw,38px);margin-bottom:10px}.intro{color:var(--mut);max-width:68ch;margin:0 0 26px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}.scroll{overflow-x:auto}a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:0 max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;min-height:56px}
+.logo{font-weight:800;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo span{color:var(--blue)}
+.links{display:flex;gap:4px 18px;overflow-x:auto;font-size:14px;font-weight:500}
+.links a{color:var(--ink);text-decoration:none;padding:16px 0;white-space:nowrap;flex:none}
+.links a:hover{color:var(--blue)}
+@media(max-width:700px){.nav .wrap{min-height:0;padding-top:10px}.links{width:100%}.links a{padding:10px 0}}
+</style>
+<nav class="nav"><div class="wrap">
+<a class="logo" href="#simulateur">MACF <span>Maroc</span></a>
+<div class="links"><a href="#simulateur">Simulateur</a><a href="#comprendre">Comprendre</a><a href="#secteurs">Secteurs</a><a href="#calendrier">Calendrier</a><a href="#agir">Agir</a><a href="#faq">FAQ</a><a href="#auteur">À propos</a></div>
+</div></nav>
+
+<style>
+.hero h1{font-size:clamp(32px,4.4vw,50px);max-width:24ch}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);margin-top:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.res{order:-1}}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:18px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 14px}.f .full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:500;color:var(--mut);margin-bottom:4px}
+input,select{width:100%;font:16px "Libre Franklin",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:10px;min-height:44px}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.seg{display:flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.seg button{flex:1;min-height:44px;border:0;background:var(--bg);color:var(--ink);font:500 14px "Libre Franklin",sans-serif;cursor:pointer;padding:6px}
+.seg button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--navy)}
+.hint{font-size:13px;color:var(--mut);margin:4px 0 0}
+.sec{font-size:13px;font-weight:700;margin:16px 0 8px;padding-top:12px;border-top:1px solid var(--rule)}
+.btn{margin-top:14px;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:none;color:var(--ink);font:500 14px "Libre Franklin",sans-serif;border-radius:4px;cursor:pointer}
+.res .big{font-size:clamp(40px,6.5vw,72px);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--navy);margin:6px 0 4px}
+.cap{font-size:14px;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px;margin:18px 0 20px;padding:14px 0;border-block:1px solid var(--rule)}
+.kpis b{display:block;font-size:22px;font-weight:700}.kpis span{font-size:13px;color:var(--mut)}
+.alert{background:var(--panel);border-left:3px solid var(--green);padding:10px 12px;font-size:14px;margin-bottom:16px}
+.res h3{font-size:18px;margin-bottom:10px}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 6.5em;align-items:center;gap:10px;font-size:14px;background:none;border:0;color:var(--ink);font-family:inherit;padding:0;cursor:pointer;text-align:left;min-height:28px}
+.bar .tr{height:22px;position:relative}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:var(--blue);opacity:.55;transition:width .35s}
+.bar .ghost{position:absolute;inset:0 auto 0 0;border:1px dashed var(--mut)}
+.bar.on .fill{background:var(--navy);opacity:1}.bar .v{text-align:right}
+details.det{margin-top:18px;border-top:1px solid var(--rule);padding-top:10px}
+details.det summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.calc p{margin:0 0 8px;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{font-weight:700;font-size:13px;color:var(--mut)}
+tr.on td{color:var(--navy);font-weight:700}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+<section class="band hero" id="simulateur">
+<div class="wrap">
+<h1 id="headline">Combien le MACF coûtera-t-il à vos exportations vers l'Europe ?</h1>
+<p class="intro" style="margin:10px 0 0">Le Mécanisme d'ajustement carbone aux frontières de l'UE est entré en régime définitif le 1er janvier 2026. Estimez son coût pour votre produit, année par année, jusqu'à la fin des quotas gratuits européens en 2034.</p>
+<div class="grid">
+<form class="panel" id="frm" autocomplete="off">
+<div class="f">
+<div class="full"><label for="preset">Produit exporté</label><select id="preset"></select></div>
+<div class="full"><label>Méthode de calcul des émissions</label>
+<div class="seg" role="group" aria-label="Méthode"><button type="button" id="mReal" aria-pressed="true">Émissions réelles vérifiées</button><button type="button" id="mDef" aria-pressed="false">Valeurs par défaut UE</button></div>
+<p class="hint" id="mHint"></p></div>
+<div><label for="vol">Volume exporté vers l'UE (t/an)</label><input id="vol" type="number" min="0" step="1000" inputmode="decimal"></div>
+<div><label for="year">Année affichée</label><select id="year"></select></div>
+<div><label for="em">Intensité d'émission (tCO₂/t)</label><input id="em" type="number" min="0" step="0.01" inputmode="decimal"></div>
+<div><label for="bm">Benchmark MACF (tCO₂/t)</label><input id="bm" type="number" min="0" step="0.001" inputmode="decimal"></div>
+</div>
+<p class="sec">Marché et change</p>
+<div class="f">
+<div><label for="px">Prix du certificat 2026 (€/tCO₂)</label><input id="px" type="number" min="0" step="1" inputmode="decimal"></div>
+<div><label for="gr">Hausse annuelle du prix (%)</label><input id="gr" type="number" step="0.5" inputmode="decimal"></div>
+<div><label for="fx">Taux EUR/MAD</label><input id="fx" type="number" min="0" step="0.01" inputmode="decimal"></div>
+<div><label for="fob">Prix export (€/t)</label><input id="fob" type="number" min="0" step="1" inputmode="decimal"></div>
+<div class="full"><label for="pma">Prix carbone déjà payé au Maroc (€/tCO₂)</label><input id="pma" type="number" min="0" step="1" inputmode="decimal"><p class="hint">Déductible du coût MACF. Laissez 0 tant qu'aucune taxe carbone nationale n'est payée.</p></div>
+</div>
+<p class="sec">Scénario de décarbonation</p>
+<label for="cut">Réduction des émissions : <span id="cutV" class="num">0 %</span></label>
+<input id="cut" type="range" min="0" max="60" step="1" value="0">
+<button type="button" class="btn" id="rst">Réinitialiser le produit</button>
+</form>
+<div class="res" aria-live="polite">
+<div class="cap" id="capY"></div>
+<div class="big num" id="bigMad">–</div>
+<div class="cap" id="capEur"></div>
+<div class="kpis">
+<div><b class="num" id="kT">–</b><span>Coût par tonne exportée</span></div>
+<div><b class="num" id="kP">–</b><span>Part du prix export</span></div>
+<div><b class="num" id="kC">–</b><span>Certificats à restituer</span></div>
+</div>
+<div class="alert" id="alert"></div>
+<h3>Trajectoire du coût annuel, 2026–2034</h3>
+<div class="bars" id="bars"></div>
+<p class="hint" id="leg"></p>
+<details class="det"><summary>Voir le calcul pas à pas et le détail par année</summary>
+<div class="calc" id="steps"></div>
+<div class="scroll"><table><thead><tr><th>Année</th><th>Quotas gratuits</th><th>Prix €/t</th><th>Certificats</th><th>Coût MDH</th><th>€/t</th></tr></thead><tbody id="tb"></tbody></table></div>
+</details>
+</div>
+</div>
+<p class="hint" style="margin-top:18px">Intensités, benchmarks et prix d'export préremplis : ordres de grandeur indicatifs. Remplacez-les par vos émissions vérifiées et par les valeurs officielles de la Commission pour votre code NC.</p>
+</div>
+</section>
+
+<style>
+.alt{background:var(--panel);border-block:1px solid var(--rule)}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:8px 0 28px;position:relative}
+.route::before{content:"";position:absolute;left:10%;right:10%;top:27px;height:4px;background:var(--blue)}
+.st{position:relative;text-align:center;padding:0 8px}
+.st .dot{width:58px;height:58px;border-radius:50%;margin:0 auto 10px;background:var(--bg);border:4px solid var(--blue);display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--blue)}
+.st.k .dot{border-color:var(--navy);color:var(--navy)}
+.st b{display:block;font-size:15px;margin-bottom:2px}.st span{font-size:14px;color:var(--mut)}
+@media(max-width:760px){.route{grid-template-columns:minmax(0,1fr);gap:14px}.route::before{left:27px;right:auto;top:20px;bottom:20px;width:4px;height:auto}.st{display:grid;grid-template-columns:58px minmax(0,1fr);gap:0 14px;text-align:left;align-items:center;padding:0}.st .dot{margin:0;grid-row:span 2}}
+.formula{font-size:clamp(17px,2vw,21px);font-weight:500;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;line-height:1.5}
+.formula b{color:var(--navy)}
+</style>
+<section class="band alt" id="comprendre">
+<div class="wrap">
+<h2>Le MACF fait payer à l'importation le carbone que l'Europe fait déjà payer à ses usines</h2>
+<p class="intro">Les industriels européens achètent des quotas d'émission (EU ETS). Pour éviter qu'ils soient concurrencés par des produits fabriqués là où le carbone ne coûte rien, l'UE applique le même prix aux importations, au fur et à mesure qu'elle supprime les quotas gratuits de ses propres usines.</p>
+<div class="route">
+<div class="st"><div class="dot">1</div><b>Usine au Maroc</b><span>mesure les émissions de chaque tonne produite</span></div>
+<div class="st"><div class="dot">2</div><b>Exportateur</b><span>transmet les données vérifiées à son client</span></div>
+<div class="st k"><div class="dot">3</div><b>Importateur UE</b><span>déclarant autorisé, il déclare chaque année</span></div>
+<div class="st k"><div class="dot">4</div><b>Certificats MACF</b><span>1 certificat = 1 tCO₂, au prix du marché ETS</span></div>
+<div class="st"><div class="dot">5</div><b>Négociation</b><span>le coût revient dans le prix payé au fournisseur</span></div>
+</div>
+<div class="formula">Certificats dus = volume × (<b>émissions par tonne</b> − benchmark × part de quotas gratuits restante) − prix carbone déjà payé au Maroc</div>
+</div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);padding:18px}
+.card h3{font-size:20px;margin-bottom:6px}
+.lvl{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:3px;margin-bottom:8px}
+.lvl.h{background:var(--navy);color:var(--bg)}.lvl.m{background:var(--blue);color:var(--bg)}.lvl.l{border:1px solid var(--green);color:var(--green)}
+.card p{margin:0;font-size:15px}
+.fig{margin-top:22px;font-size:15px;max-width:80ch}
+</style>
+<section class="band" id="secteurs">
+<div class="wrap">
+<h2>Six secteurs couverts, trois vraiment exposés au Maroc</h2>
+<p class="intro">Le MACF couvre aujourd'hui le ciment, le fer et l'acier, l'aluminium, les engrais, l'hydrogène et l'électricité. Son extension aux produits en aval est proposée à partir de 2028.</p>
+<div class="cards">
+<div class="card"><span class="lvl h">Exposition forte</span><h3>Ciment et clinker</h3><p>Produit lourd, peu cher, très émetteur : le coût carbone peut rapidement égaler une grande part du prix export. Le levier principal est la baisse du taux de clinker et les combustibles alternatifs.</p></div>
+<div class="card"><span class="lvl h">Exposition forte</span><h3>Engrais azotés</h3><p>Les engrais contenant de l'azote (dont DAP et MAP) sont couverts. L'essentiel des émissions vient de l'ammoniac utilisé : son origine et sa traçabilité pèsent lourd dans le calcul.</p></div>
+<div class="card"><span class="lvl m">Exposition moyenne</span><h3>Fer et acier</h3><p>La filière électrique à base de ferraille émet bien moins que le haut fourneau. Avec des émissions réelles vérifiées, c'est un atout ; avec les valeurs par défaut, il disparaît.</p></div>
+<div class="card"><span class="lvl m">Exposition moyenne</span><h3>Aluminium</h3><p>Produits transformés à forte valeur : le coût par tonne reste faible en part du prix, mais dépend fortement de l'origine du métal primaire.</p></div>
+<div class="card"><span class="lvl l">Opportunité</span><h3>Hydrogène</h3><p>Un hydrogène produit à partir d'énergies renouvelables porte très peu d'émissions intégrées : le MACF devient un avantage compétitif pour les projets verts.</p></div>
+<div class="card"><span class="lvl l">Exposition faible</span><h3>Électricité</h3><p>Pas d'ajustement pour quotas gratuits sur l'électricité. Les flux dépendent des interconnexions avec l'Europe et de la part renouvelable du mix.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.tl{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;align-items:end;height:240px;margin:6px 0 10px}
+.tl div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px}
+.tl i{display:block;background:var(--blue);border-radius:2px 2px 0 0}
+.tl .jump i{background:var(--navy)}
+.tl b{font-size:14px;margin-bottom:4px}
+.tly{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;font-size:13px;text-align:center;font-weight:700;border-top:2px solid var(--ink);padding-top:6px}
+.miles{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:16px 28px;margin-top:28px;font-size:15px}
+.miles b{display:block;font-size:17px}
+.miles span{color:var(--mut)}
+@media(max-width:560px){.tl{height:180px;gap:3px}.tly{gap:3px;font-size:11px}.tl b{font-size:11px}}
+</style>
+<section class="band alt" id="calendrier">
+<div class="wrap">
+<h2>Le vrai choc arrive en 2030, quand l'Europe retire la moitié des quotas gratuits</h2>
+<p class="intro">Part des quotas gratuits encore accordés aux usines européennes. Plus elle baisse, plus l'importateur paie de certificats.</p>
+<div class="tl" id="tl" aria-label="Part de quotas gratuits par année"></div>
+<div class="tly" id="tly"></div>
+<div class="miles">
+<div><b>2023–2025</b><span>Période transitoire : déclaration des émissions, sans paiement.</span></div>
+<div><b>1er janvier 2026</b><span>Régime définitif. Seuls les déclarants autorisés importent au-delà de 50 t/an.</span></div>
+<div><b>Février 2027</b><span>Ouverture de la vente des certificats pour les importations 2026.</span></div>
+<div><b>30 septembre 2027</b><span>Première déclaration annuelle et restitution des certificats.</span></div>
+<div><b>2028</b><span>Extension proposée aux produits en aval ; majoration des valeurs par défaut portée à 30 %.</span></div>
+<div><b>2034</b><span>Fin des quotas gratuits : le carbone intégré est payé à 100 %.</span></div>
+</div>
+</div>
+</section>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:22px 32px;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--green);padding-top:10px}
+.steps li::before{content:counter(s);font-weight:800;font-size:32px;color:var(--green);line-height:1}
+.steps h3{font-size:18px;margin:6px 0 4px}.steps p{margin:0;font-size:15px}
+</style>
+<section class="band" id="agir">
+<div class="wrap">
+<h2>Cinq actions pour un exportateur concerné</h2>
+<p class="intro">Ce que votre client européen va vous demander, et ce qui protège votre marge.</p>
+<ol class="steps">
+<li><h3>Identifier vos produits</h3><p>Vérifiez les codes NC de vos exportations vers l'UE et les volumes annuels de chaque client.</p></li>
+<li><h3>Mesurer vos émissions</h3><p>Calculez les émissions directes (et indirectes pour ciment et engrais) selon la méthode européenne, installation par installation.</p></li>
+<li><h3>Faire vérifier</h3><p>Des données vérifiées par un organisme accrédité évitent les valeurs par défaut majorées, souvent bien plus coûteuses.</p></li>
+<li><h3>Chiffrer et négocier</h3><p>Simulez le coût jusqu'en 2034 et intégrez-le dans vos contrats : qui supporte quoi, et à partir de quand.</p></li>
+<li><h3>Décarboner</h3><p>Chaque tonne de CO₂ évitée vaut le prix du certificat. Comparez ce gain au coût de vos projets d'efficacité ou d'énergie verte.</p></li>
+</ol>
+</div>
+</section>
+
+<style>
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;min-height:52px;display:flex;align-items:center;padding:8px 0}
+.faq p{margin:0 0 16px;max-width:75ch;color:var(--mut)}
+.faqg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
+@media(max-width:800px){.faqg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt faq" id="faq">
+<div class="wrap">
+<h2>Questions fréquentes</h2>
+<div class="faqg">
+<div>
+<details><summary>L'exportateur marocain paie-t-il directement ?</summary><p>Non. C'est l'importateur établi dans l'UE, déclarant MACF autorisé, qui achète et restitue les certificats. Mais il répercutera ce coût dans ses prix d'achat ou choisira le fournisseur le moins émetteur.</p></details>
+<details><summary>Comment est fixé le prix du certificat ?</summary><p>Il suit le prix des quotas européens : moyenne trimestrielle pour les importations de 2026, puis moyenne hebdomadaire à partir de 2027.</p></details>
+<details><summary>Que se passe-t-il sans données d'émissions ?</summary><p>L'importateur doit utiliser des valeurs par défaut publiées par la Commission, majorées de 10 % en 2026, 20 % en 2027 et 30 % à partir de 2028 (majoration plus faible pour les engrais).</p></details>
+</div>
+<div>
+<details><summary>Une taxe carbone marocaine réduirait-elle le coût ?</summary><p>Oui. Le prix carbone effectivement payé dans le pays d'origine est déductible. Le Maroc travaille sur une taxe carbone nationale progressive, qui garderait ces recettes au Maroc au lieu de les verser à l'UE.</p></details>
+<details><summary>Les petits volumes sont-ils concernés ?</summary><p>Un importateur qui fait entrer moins de 50 tonnes de biens MACF par an, tous fournisseurs confondus, est exempté. Le seuil ne s'applique pas à l'électricité ni à l'hydrogène.</p></details>
+<details><summary>Ce simulateur suffit-il pour une déclaration ?</summary><p>Non. C'est un outil d'estimation stratégique. Émissions indirectes, précurseurs et facteur de correction intersectoriel ne sont pas modélisés ; une déclaration exige des données vérifiées et les valeurs officielles.</p></details>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
+.about ul{margin:0;padding-left:18px;font-size:15px}.about li{margin-bottom:6px}
+.blank{color:var(--mut);font-style:italic}
+footer{border-top:1px solid var(--rule);font-size:13px;color:var(--mut)}
+footer p{margin:0 0 8px;max-width:110ch}
+</style>
+<section class="band" id="auteur">
+<div class="wrap" style="max-width:760px;margin:0">
+<h2>À propos</h2>
+<p>MACF Maroc est une ressource indépendante et gratuite. Elle aide les entreprises marocaines à comprendre le mécanisme carbone européen et à estimer son impact sur leurs exportations.</p>
+<p><b>Auteur :</b> <span class="blank">nom à compléter</span> · <b>Contact :</b> <span class="blank">profil LinkedIn à compléter</span></p>
+</div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+<div class="wrap">
+<p>Sources réglementaires : Règlement (UE) 2023/956 modifié par le règlement Omnibus (UE) 2025/2083 ; règlement d'exécution (UE) 2025/2620 sur l'ajustement pour quotas gratuits. <a href="https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en">Commission européenne – MACF</a> · <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/2620/oj/eng/pdf">EUR-Lex 2025/2620</a> · <a href="https://www.europarl.europa.eu/news/en/press-room/20250613IPR28918/">Parlement européen – seuil de 50 t</a>.</p>
+<p>Avertissement : estimations indicatives à visée pédagogique, mises à jour en décembre 2026. Elles ne constituent ni un conseil réglementaire ni une déclaration de conformité.</p>
+</div>
+</footer>
+
+<script>
+{
+const FA={2026:.975,2027:.95,2028:.9,2029:.775,2030:.515,2031:.39,2032:.265,2033:.14,2034:0};
+const MU=y=>y<=2026?.10:y===2027?.20:.30;
+const YEARS=Object.keys(FA).map(Number);
+const P=[
+{id:'clk',n:'Clinker gris (ciment)',v:300000,e:.86,ed:.95,b:.693,bd:.693,fob:45},
+{id:'cem',n:'Ciment Portland',v:150000,e:.66,ed:.74,b:.52,bd:.52,fob:60},
+{id:'stE',n:'Acier – ronds à béton, four électrique',v:80000,e:.55,ed:1.6,b:.283,bd:1.629,fob:560},
+{id:'alu',n:'Aluminium – profilés',v:15000,e:1.7,ed:2.0,b:1.464,bd:1.464,fob:3100},
+{id:'dap',n:'Engrais azotés phosphatés (DAP/MAP)',v:500000,e:.55,ed:.65,b:.35,bd:.35,fob:620},
+{id:'amm',n:'Ammoniac',v:50000,e:2.2,ed:2.6,b:1.57,bd:1.57,fob:450},
+{id:'cus',n:'Personnalisé',v:10000,e:1,ed:1.2,b:.5,bd:.5,fob:500}];
+const $=id=>document.getElementById(id);
+const st={p:P[0],def:false};
+const nf=(x,d=0)=>x.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const mad=x=>Math.abs(x)>=1e6?nf(x/1e6,1)+' MDH':nf(x)+' DH';
+$('preset').innerHTML=P.map(p=>`<option value="${p.id}">${p.n}</option>`).join('');
+$('year').innerHTML=YEARS.map(y=>`<option${y===2030?' selected':''}>${y}</option>`).join('');
+$('tl').innerHTML=YEARS.map(y=>`<div class="${y===2030?'jump':''}"><b class="num">${nf(FA[y]*100,1)} %</b><i style="height:${Math.max(FA[y]*100,1)}%"></i></div>`).join('');
+$('tly').innerHTML=YEARS.map(y=>`<span>${y}</span>`).join('');
+const fillProd=()=>{const p=st.p;$('vol').value=p.v;$('fob').value=p.fob;fillEm()};
+const fillEm=()=>{const p=st.p;$('em').value=st.def?p.ed:p.e;$('bm').value=st.def?p.bd:p.b;
+$('mReal').setAttribute('aria-pressed',!st.def);$('mDef').setAttribute('aria-pressed',st.def);
+$('mHint').textContent=st.def?'Valeur par défaut avant majoration ; le simulateur ajoute +10 % (2026), +20 % (2027), +30 % ensuite.':'Émissions mesurées et vérifiées dans votre usine.'};
+const g=id=>Math.max(0,parseFloat($(id).value)||0);
+function calc(y,cutPct){
+const v=g('vol'),b=g('bm'),pma=g('pma');
+const e=g('em')*(st.def?1+MU(y):1)*(1-cutPct/100);
+const price=g('px')*Math.pow(1+(parseFloat($('gr').value)||0)/100,y-2026);
+const free=FA[y]*b,spec=Math.max(0,e-free),cert=v*spec,gross=cert*price;
+const ded=Math.min(gross,v*e*pma),net=gross-ded;
+return{y,v,e,b,free,spec,cert,price,gross,ded,net,netMad:net*g('fx'),perT:v?net/v:0};}
+function render(){
+const y=+$('year').value,cut=+$('cut').value,fob=g('fob'),fx=g('fx');
+$('cutV').textContent=cut+' %';
+const rows=YEARS.map(Y=>calc(Y,cut)),base=YEARS.map(Y=>calc(Y,0));
+const r=rows.find(o=>o.y===y),b0=base.find(o=>o.y===y);
+$('capY').textContent=`Coût MACF estimé en ${y} : ${st.p.n.toLowerCase()}`;
+$('bigMad').textContent=mad(r.netMad);
+$('capEur').textContent=`soit ${nf(r.net/1e6,2)} M€ pour ${nf(r.v)} t exportées`;
+$('kT').textContent=nf(r.perT,1)+' €/t';
+$('kP').textContent=fob?nf(r.perT/fob*100,1)+' %':'–';
+$('kC').textContent=nf(r.cert);
+const c26=rows[0].netMad,c34=rows[rows.length-1].netMad;
+let a;
+if(r.v<50)a='Moins de 50 t/an : si votre client importe aussi peu au total, il est exempté du MACF.';
+else if(cut>0)a=`Réduire vos émissions de ${cut} % économiserait ${mad(b0.netMad-r.netMad)} en ${y}, et ${mad(base.reduce((s,o)=>s+o.netMad,0)-rows.reduce((s,o)=>s+o.netMad,0))} cumulés sur 2026–2034.`;
+else if(st.def)a=`Avec les valeurs par défaut, le coût ${y} est de ${mad(r.netMad)}. Comparez avec vos émissions réelles : la différence est la valeur d'une mesure vérifiée.`;
+else a=`Le coût passe de ${mad(c26)} en 2026 à ${mad(c34)} en 2034${c26>0?`, soit ×${nf(c34/c26,0)}`:''}. Testez le curseur de décarbonation pour chiffrer la valeur d'un investissement bas carbone.`;
+$('alert').textContent=a;
+const mx=Math.max(...base.map(o=>o.netMad),1);
+$('bars').innerHTML=rows.map((o,i)=>`<button type="button" class="bar${o.y===y?' on':''}" data-y="${o.y}" aria-label="Afficher ${o.y}"><span class="num">${o.y}</span><span class="tr">${cut>0?`<span class="ghost" style="width:${base[i].netMad/mx*100}%"></span>`:''}<span class="fill" style="width:${o.netMad/mx*100}%"></span></span><span class="v num">${mad(o.netMad)}</span></button>`).join('');
+$('leg').textContent=(cut>0?'Pointillés : coût sans décarbonation. ':'')+'Touchez une année pour la détailler. Prix du certificat : '+nf(g('px'))+' €/t en 2026, +'+nf(parseFloat($('gr').value)||0,1)+' %/an.';
+$('tb').innerHTML=rows.map(o=>`<tr class="${o.y===y?'on':''}"><td>${o.y}</td><td>${nf(FA[o.y]*100,1)} %</td><td>${nf(o.price,0)}</td><td>${nf(o.cert)}</td><td>${nf(o.netMad/1e6,1)}</td><td>${nf(o.perT,1)}</td></tr>`).join('');
+$('steps').innerHTML=`
+<p><b>1. Émissions intégrées</b> : ${nf(g('em'),3)} tCO₂/t${st.def?` × ${nf(1+MU(y),2)} (majoration)`:''}${cut?` × ${nf(1-cut/100,2)} (décarbonation)`:''} = <b>${nf(r.e,3)} tCO₂/t</b></p>
+<p><b>2. Couvert par les quotas gratuits</b> : ${nf(r.b,3)} × ${nf(FA[y]*100,1)} % = <b>${nf(r.free,3)} tCO₂/t</b></p>
+<p><b>3. À payer</b> : ${nf(r.e,3)} − ${nf(r.free,3)} = ${nf(r.spec,3)} tCO₂/t × ${nf(r.v)} t = <b>${nf(r.cert)} certificats</b></p>
+<p><b>4. Coût brut</b> : ${nf(r.cert)} × ${nf(r.price,1)} €/t = <b>${nf(r.gross)} €</b></p>
+<p><b>5. Déduction prix carbone marocain</b> : <b>${nf(r.ded)} €</b></p>
+<p><b>6. Coût net</b> : ${nf(r.net)} € × ${nf(fx,2)} = <b>${mad(r.netMad)}</b></p>`;}
+function setDefaults(){$('px').value=80;$('gr').value=3;$('fx').value=10.8;$('pma').value=0;$('cut').value=0;fillProd();render();}
+$('preset').addEventListener('change',e=>{st.p=P.find(p=>p.id===e.target.value);fillProd();render();});
+$('mReal').addEventListener('click',()=>{st.def=false;fillEm();render();});
+$('mDef').addEventListener('click',()=>{st.def=true;fillEm();render();});
+$('frm').addEventListener('input',e=>{if(e.target.id!=='preset')render();});
+$('frm').addEventListener('submit',e=>e.preventDefault());
+$('year').addEventListener('change',render);
+$('bars').addEventListener('click',e=>{const t=e.target.closest('.bar');if(t){$('year').value=t.dataset.y;render();}});
+$('rst').addEventListener('click',()=>{fillProd();$('cut').value=0;render();});
+setDefaults();
+}
+</script>
+</body>
+</html>
