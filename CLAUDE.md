@@ -14,7 +14,7 @@ Tout est dans `index.html`, organisé en sections (chacune précédée de son pr
 | `#calendrier` | Frise des quotas gratuits (2026–2034) et dates clés. |
 | `#agir` | Cinq actions pour un exportateur. |
 | `#faq` | Questions fréquentes. |
-| `#auteur` | À propos (auteur et contact encore à compléter). |
+| `#auteur` | À propos (auteur avec lien LinkedIn ; pas d'adresse e-mail publiée). |
 | `footer` | Sources réglementaires et avertissement. |
 
 Le JavaScript (en bas de page, dans un bloc `{ … }`) contient les données clés :
